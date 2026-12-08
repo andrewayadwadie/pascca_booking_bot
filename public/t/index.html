@@ -379,7 +379,7 @@ window.PASCCA_T = {
   menuHash: "#menu",
   bookHash: "#book",
   wifi: { ssid: "Pascca Guest", pass: "Pas@ccaG!", security: "WPA" },
-  googleReview: "https://www.google.com/search?q=pasccarestaurant#lrd=0x1458154ddba709c3:0xae5d28a8376394c7,3,,,,",
+  googleReview: "https://search.google.com/local/writereview?placeid=ChIJwwmn200VWBQRx5RjN6goXa4",
   instagram: "https://www.instagram.com/pasccarestaurant/",
   facebook: "https://www.facebook.com/pasccaRestaurant/",
   talabat: "https://www.talabat.com/egypt/restaurant/693575/pascca-heliopolis--heliopolis-square?aid=7657",
@@ -645,10 +645,25 @@ $('#lang').addEventListener('click',function(){
   track('lang',{to:lang});
 });
 
+/* ---------- dish photos: a photo that fails to arrive is asked for again, then replaced by another dish ---------- */
+var strip=$$('.strip__i img'),okSrc={};
+function photoOk(img){okSrc[img.dataset.base||img.getAttribute('src')]=1}
+function photoFail(img){
+  var base=img.dataset.base||(img.dataset.base=img.getAttribute('src').split('?')[0]),n=+(img.dataset.try||0);
+  if(n<3){img.dataset.try=n+1;setTimeout(function(){img.src=base+'?r='+(n+1)},700*(n+1));return}
+  var good=Object.keys(okSrc).filter(function(k){return k!==base});
+  if(good.length){img.dataset.try=0;img.dataset.base=good[(strip.indexOf(img))%good.length];img.src=img.dataset.base}
+  else img.style.visibility='hidden';
+}
+strip.forEach(function(img){
+  img.addEventListener('load',function(){photoOk(img)});
+  img.addEventListener('error',function(){photoFail(img)});
+  if(img.complete){if(img.naturalWidth)photoOk(img);else photoFail(img)}
+});
+
 /* ---------- start ---------- */
 if(table){$('#tbl').hidden=false;$('#tblN').textContent=table}
 applyLang();drawQr();measure();
-var t0=new Image();t0.src=$('.strip__i img')?$('.strip__i img').src:'';
 
 if(G){
   G.ticker.add(drift);addEventListener('resize',function(){measure();lastY=-1});
