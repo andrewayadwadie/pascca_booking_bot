@@ -2,6 +2,7 @@
  * Pascca Heliopolis website + table bookings to Telegram (one Cloudflare Worker)
  *
  * - The website (public/) is served as static files by Cloudflare.
+ * - t.pasccarestaurant.com (the QR code on each table) opens public/t/ instead of the website.
  * - Requests that are not a file reach this code:
  *     POST /api/booking  a guest's table booking -> the restaurant's Telegram chat
  *     GET  /api/check    are the settings right and does the bot answer?
@@ -20,6 +21,15 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     const path = url.pathname.replace(/\/+$/, '') || '/';
+
+    // the home page: the table landing page on t.pasccarestaurant.com, the website everywhere else
+    if (path === '/' && (req.method === 'GET' || req.method === 'HEAD') && env.ASSETS) {
+      if (url.hostname.startsWith('t.')) {
+        const page = new URL('/t/', url);
+        return env.ASSETS.fetch(new Request(page, req));
+      }
+      return env.ASSETS.fetch(req);
+    }
 
     const allowed = (env.ALLOWED_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean);
     const origin = req.headers.get('Origin') || '';
