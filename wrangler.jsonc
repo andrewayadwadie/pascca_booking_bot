@@ -3,12 +3,17 @@
   "name": "pascca-booking-bot",
   "main": "src/worker.js",
   "compatibility_date": "2025-11-01",
-  // the website: every file in public/ is served as is; anything else reaches src/worker.js
-  "assets": { "directory": "./public" },
+  // the website: every file in public/ is served as is; anything else reaches src/worker.js.
+  // the table page (public/t/) answers on t.pasccarestaurant.com: only "/" reaches src/worker.js first, every other file is served as is
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/"] },
   // keep BOT_TOKEN and CHAT_ID that are set in the Cloudflare dashboard when GitHub deploys
   "keep_vars": true,
   "workers_dev": true,
   "observability": { "enabled": true },
   // run the booking code next to Telegram's servers, so sending a booking never depends on the visitor's nearest Cloudflare location
-  "placement": { "mode": "targeted", "hostname": "api.telegram.org" }
+  "placement": { "mode": "targeted", "hostname": "api.telegram.org" },
+  // branch builds (wrangler preview) need their own copy of the settings above that differ per environment
+  "previews": {
+    "placement": { "mode": "targeted", "hostname": "api.telegram.org" }
+  }
 }
