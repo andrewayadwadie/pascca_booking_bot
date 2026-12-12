@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#D9D1BF">
 <title>Pascca · The art of flavor</title>
-<meta name="claude:search" content="A mobile-first table landing page for an Italian restaurant, opened from a QR code on the table. Guests open the menu, book a table, copy the Wi-Fi password or scan a Wi-Fi code, and rate the visit on Google. Linen and teal-ink palette with an animated leaf emblem, drifting leaf pattern and a scrolling strip of dish photos. Also called a QR menu page, link-in-bio page or table card page; English and Arabic.">
-<meta name="description" content="Pascca, Italian restaurant in Heliopolis. Open the menu, book a table, join our Wi-Fi and rate your visit.">
+<meta name="claude:search" content="A mobile-first table landing page for an Italian restaurant, opened from a QR code on the table. Guests open the menu, make a booking, copy the Wi-Fi password or scan a Wi-Fi code, and rate the visit on Google with stars. Linen and teal-ink palette with an animated leaf emblem, drifting leaf pattern and a scrolling strip of dish photos. Also called a QR menu page, link-in-bio page or table card page; English and Arabic.">
+<meta name="description" content="Pascca, Italian restaurant in Heliopolis. Open the menu, make a booking, join our Wi-Fi and rate your visit.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant+Garamond:ital,wght@1,500&family=Roboto:wght@300;400;500&family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500&display=swap">
@@ -48,7 +48,8 @@ html[lang="ar"] .voice{font-style:normal;font-weight:400;font-size:19px;line-hei
 .rule--c i:first-child{transform-origin:right}
 [dir="rtl"] .rule--c i:first-child{transform-origin:left}
 .tagline{font:400 clamp(19px,5.4vw,26px)/1.1 var(--display);letter-spacing:.04em;text-transform:uppercase;color:var(--brick);white-space:nowrap}
-html[lang="ar"] .tagline{letter-spacing:0;font-weight:700}
+[data-t="tag"][lang="en"]{--display:"Northern Worssley","Northern Worssley Free","Italiana",Georgia,serif}
+html[lang="ar"] .tagline[lang="en"]{letter-spacing:.04em;font-weight:400}
 .big{font:400 clamp(44px,13vw,76px)/1 var(--display);text-transform:uppercase;text-wrap:balance}
 html[lang="ar"] .big{line-height:1.25;font-weight:700}
 .wm{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
@@ -122,13 +123,11 @@ html[lang="ar"] .act__n{font-weight:700;line-height:1.25}
 .sec{padding-top:clamp(56px,9vh,84px)}
 .sec .big{margin-top:18px}
 .sec__p{margin-top:12px;color:var(--slate);max-width:38ch}
-.leaves{display:flex;gap:8px;margin-top:22px}
-.lv{position:relative;display:grid;place-items:center;flex:1;max-width:64px;aspect-ratio:1;border:1px solid var(--line);border-radius:var(--r);transition:border-color .5s var(--soft),background .5s var(--soft)}
-.lv:hover{border-color:var(--ink)}
-.lv svg{width:52%;height:52%;fill:transparent;stroke:var(--ink);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;transition:fill .5s var(--soft),stroke .5s var(--soft)}
-.lv.on{border-color:var(--ink)}
-.lv.on svg{fill:var(--brick);stroke:var(--brick)}
-.lv.on svg path+path{stroke:var(--paper)}
+.leaves{display:flex;gap:4px;margin-top:22px;margin-inline-start:-6px}
+.lv{position:relative;display:grid;place-items:center;width:56px;height:56px;border-radius:50%}
+.lv svg{width:44px;height:44px;fill:transparent;stroke:rgba(26,37,38,.45);stroke-width:1.3;stroke-linejoin:round;transition:fill .4s var(--soft),stroke .4s var(--soft),transform .4s var(--soft)}
+.lv:hover svg{stroke:#E0A100;transform:scale(1.08)}
+.lv.on svg{fill:#FFC107;stroke:#E0A100}
 .rate__msg{margin-top:16px;min-height:1.4em}
 .rate__go{margin-top:16px}
 .fine{margin-top:12px;font-size:13px;line-height:18px;color:var(--slate)}
@@ -177,6 +176,7 @@ html[lang="ar"] .btn__t{height:1.5em;line-height:1.5em}
 .foot__em .emblem{--e-line:var(--paper)}
 .foot__t p{font:400 clamp(26px,7vw,40px)/1.1 var(--display);text-transform:uppercase}
 html[lang="ar"] .foot__t p{font-weight:700;line-height:1.4}
+html[lang="ar"] .foot__t p[lang="en"]{font-weight:400;line-height:1.1}
 .foot small{font-size:13px;line-height:18px;color:var(--sage)}
 .foot__s{display:flex;flex-wrap:wrap;gap:4px 22px}
 .foot__s a{min-height:44px;display:inline-flex;align-items:center;font:400 11px/14px var(--lab);letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid transparent;transition:border-color .5s var(--soft)}
@@ -277,9 +277,9 @@ html.has-cursor,html.has-cursor *{cursor:none!important}
     <h1 class="sr" id="h1" data-t="h1">Pascca, the art of flavor. Italian restaurant in Heliopolis.</h1>
     <div class="hero__em"><svg class="emblem" viewBox="300 400 720 720" aria-hidden="true" focusable="false"><defs><radialGradient id="h-g"><stop offset=".84" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="h-mg" maskUnits="userSpaceOnUse" x="280" y="380" width="760" height="760"><circle id="h-grow" cx="705" cy="1095" r="980" fill="url(#h-g)"/></mask><mask id="h-mr" maskUnits="userSpaceOnUse" x="280" y="380" width="760" height="760"><circle id="h-ring" cx="655" cy="745" r="300" fill="none" stroke="#fff" stroke-width="200" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="0" transform="rotate(115 655 745)"/></mask></defs><g mask="url(#h-mr)"><g id="h-ringg"><use href="#e-brick" fill="var(--e-ring)"/></g></g><g mask="url(#h-mg)"><g id="h-plant"><use href="#e-sage" fill="var(--e-fill)"/><use href="#e-ink" fill="var(--e-line)"/></g></g></svg></div>
     <svg class="hero__word" viewBox="0 0 352.2 98.6" aria-hidden="true"><use href="#l0"/><use href="#l1"/><use href="#l2"/><use href="#l3"/><use href="#l4"/><use href="#l5"/></svg>
-    <div class="rule rule--c"><i></i><span class="tagline" data-t="tag">The art of flavor</span><i></i></div>
+    <div class="rule rule--c"><i></i><span class="tagline" lang="en" data-t="tag">The art of flavor</span><i></i></div>
     <p class="label hero__greet fade" id="greet">Welcome</p>
-    <p class="voice hero__lede fade" data-t="lede">Welcome to our table. Everything you need is one tap away.</p>
+    <p class="voice hero__lede fade" data-t="lede">Welcome. Everything you need is one tap away.</p>
   </section>
 
   <div class="body">
@@ -295,7 +295,7 @@ html.has-cursor,html.has-cursor *{cursor:none!important}
       </a>
       <a class="act" id="aBook" href="https://pasccarestaurant.com/#book" data-track="book">
         <span class="act__k label">02</span>
-        <span class="act__n" data-t="book">Book a table</span>
+        <span class="act__n" data-t="book">Book with us</span>
         <span class="act__d" data-t="bookD">For your next visit, in about a minute</span>
         <span class="act__ar" aria-hidden="true"><svg><use href="#arr"/></svg></span>
       </a>
@@ -316,7 +316,7 @@ html.has-cursor,html.has-cursor *{cursor:none!important}
     <section class="sec" id="rate" aria-labelledby="rate-t">
       <div class="rule"><span class="label" data-t="rateK">Your visit</span><i></i></div>
       <h2 class="big" id="rate-t" data-chars data-t="rateT">How was it?</h2>
-      <p class="sec__p" data-t="rateP">Pick a leaf, then share a few words on Google. It helps a small kitchen more than you think.</p>
+      <p class="sec__p" data-t="rateP">Pick your stars, then share a few words on Google. It helps a small kitchen more than you think.</p>
       <div class="leaves" role="radiogroup" aria-labelledby="rate-t" id="leaves"></div>
       <p class="voice rate__msg" id="rateMsg" aria-live="polite"></p>
       <a class="btn btn--solid btn--wide rate__go" id="rateGo" href="#" target="_blank" rel="noopener" data-roll data-track="google_rate"><span class="btn__t" data-t="rateGo">Write it on Google</span></a>
@@ -328,7 +328,7 @@ html.has-cursor,html.has-cursor *{cursor:none!important}
       <ul class="soc">
         <li><a class="soc__a" id="sIg" href="#" target="_blank" rel="noopener" data-track="instagram"><span class="soc__k label">Instagram</span><span class="soc__n soc__n--h"><bdi>@pasccarestaurant</bdi></span><span class="soc__d" data-t="igD">Our dishes, the room, the days</span><span class="soc__ar" aria-hidden="true"><svg><use href="#arr"/></svg></span></a></li>
         <li><a class="soc__a" id="sFb" href="#" target="_blank" rel="noopener" data-track="facebook"><span class="soc__k label">Facebook</span><span class="soc__n"><bdi>Pascca Restaurant</bdi></span><span class="soc__d" data-t="fbD">News, offers and opening hours</span><span class="soc__ar" aria-hidden="true"><svg><use href="#arr"/></svg></span></a></li>
-        <li><a class="soc__a" id="sTb" href="#" target="_blank" rel="noopener" data-track="talabat"><span class="soc__k label" data-t="tbK">Talabat</span><span class="soc__n" data-t="tbN">Order delivery</span><span class="soc__d" data-t="tbD">From Pascca Heliopolis, Heliopolis Square</span><span class="soc__ar" aria-hidden="true"><svg><use href="#arr"/></svg></span></a></li>
+        <li><a class="soc__a" id="sTt" href="#" target="_blank" rel="noopener" data-track="tiktok"><span class="soc__k label">TikTok</span><span class="soc__n soc__n--h"><bdi>@pascca.restaurant</bdi></span><span class="soc__d" data-t="ttD">Short videos from our kitchen</span><span class="soc__ar" aria-hidden="true"><svg><use href="#arr"/></svg></span></a></li>
       </ul>
     </section>
   </div>
@@ -336,12 +336,12 @@ html.has-cursor,html.has-cursor *{cursor:none!important}
 
 <footer class="foot">
   <div class="foot__in">
-    <div class="foot__t"><div class="foot__em"><svg class="emblem" viewBox="300 400 720 720" aria-hidden="true" focusable="false"><defs><radialGradient id="f-g"><stop offset=".84" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="f-mg" maskUnits="userSpaceOnUse" x="280" y="380" width="760" height="760"><circle id="f-grow" cx="705" cy="1095" r="980" fill="url(#f-g)"/></mask><mask id="f-mr" maskUnits="userSpaceOnUse" x="280" y="380" width="760" height="760"><circle id="f-ring" cx="655" cy="745" r="300" fill="none" stroke="#fff" stroke-width="200" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="0" transform="rotate(115 655 745)"/></mask></defs><g mask="url(#f-mr)"><g id="f-ringg"><use href="#e-brick" fill="var(--e-ring)"/></g></g><g mask="url(#f-mg)"><g id="f-plant"><use href="#e-sage" fill="var(--e-fill)"/><use href="#e-ink" fill="var(--e-line)"/></g></g></svg></div><p data-t="tag">The art of flavor</p></div>
+    <div class="foot__t"><div class="foot__em"><svg class="emblem" viewBox="300 400 720 720" aria-hidden="true" focusable="false"><defs><radialGradient id="f-g"><stop offset=".84" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="f-mg" maskUnits="userSpaceOnUse" x="280" y="380" width="760" height="760"><circle id="f-grow" cx="705" cy="1095" r="980" fill="url(#f-g)"/></mask><mask id="f-mr" maskUnits="userSpaceOnUse" x="280" y="380" width="760" height="760"><circle id="f-ring" cx="655" cy="745" r="300" fill="none" stroke="#fff" stroke-width="200" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="0" transform="rotate(115 655 745)"/></mask></defs><g mask="url(#f-mr)"><g id="f-ringg"><use href="#e-brick" fill="var(--e-ring)"/></g></g><g mask="url(#f-mg)"><g id="f-plant"><use href="#e-sage" fill="var(--e-fill)"/><use href="#e-ink" fill="var(--e-line)"/></g></g></svg></div><p lang="en" data-t="tag">The art of flavor</p></div>
     <ul class="foot__s">
       <li><a id="fSite" href="https://pasccarestaurant.com/" data-t="site">pasccarestaurant.com</a></li>
       <li><a id="fIg" href="#" target="_blank" rel="noopener">Instagram</a></li>
       <li><a id="fFb" href="#" target="_blank" rel="noopener">Facebook</a></li>
-      <li><a id="fTb" href="#" target="_blank" rel="noopener" data-t="tbK">Talabat</a></li>
+      <li><a id="fTt" href="#" target="_blank" rel="noopener">TikTok</a></li>
     </ul>
     <div class="rule"><small data-t="addr">Pascca Heliopolis, 40 Abd El-Aziz Fahmy, El-Nozha</small><i></i></div>
   </div>
@@ -382,7 +382,7 @@ window.PASCCA_T = {
   googleReview: "https://search.google.com/local/writereview?placeid=ChIJwwmn200VWBQRx5RjN6goXa4",
   instagram: "https://www.instagram.com/pasccarestaurant/",
   facebook: "https://www.facebook.com/pasccaRestaurant/",
-  talabat: "https://www.talabat.com/egypt/restaurant/693575/pascca-heliopolis--heliopolis-square?aid=7657",
+  tiktok: "https://www.tiktok.com/@pascca.restaurant",
   track: "" /* POST endpoint for scan and tap analytics, e.g. https://api.pasccarestaurant.com/qr/events */
 };
 </script>
@@ -398,12 +398,12 @@ var ua=navigator.userAgent||'',isIOS=/iP(hone|ad|od)/.test(ua)||(/Macintosh/.tes
 
 /* ---------- words ---------- */
 var T={
-en:{h1:"Pascca, the art of flavor. Italian restaurant in Heliopolis.",tag:"The art of flavor",lede:"Welcome to our table. Everything you need is one tap away.",
+en:{h1:"Pascca, the art of flavor. Italian restaurant in Heliopolis.",tag:"The art of flavor",lede:"Welcome. Everything you need is one tap away.",
  gm:"Good morning",ga:"Good afternoon",ge:"Good evening",gn:"Good night",table:"Table",nav:"Pascca",
- menu:"The Menu",menuD:"Every dish, page by page",book:"Book a table",bookD:"For your next visit, in about a minute",wifi:"Wi-Fi",wifiD:"Join Pascca Guest",rev:"Rate us on Google",revD:"Tell others about your visit",
- rateK:"Your visit",rateT:"How was it?",rateP:"Pick a leaf, then share a few words on Google. It helps a small kitchen more than you think.",rateGo:"Write it on Google",rateF:"Google asks for your stars once more on its page.",
+ menu:"The Menu",menuD:"Every dish, page by page",book:"Book with us",bookD:"For your next visit, in about a minute",wifi:"Wi-Fi",wifiD:"Join Pascca Guest",rev:"Rate us on Google",revD:"Tell others about your visit",
+ rateK:"Your visit",rateT:"How was it?",rateP:"Pick your stars, then share a few words on Google. It helps a small kitchen more than you think.",rateGo:"Write it on Google",rateF:"Google asks for your stars once more on its page.",
  r:["","We're sorry. Tell us what went wrong.","We can do better, and we will.","Thank you for coming.","We're glad you enjoyed it.","Grazie mille!"],leafA:"{n} of 5",
- findK:"Find us",igD:"Our dishes, the room, the days",fbD:"News, offers and opening hours",tbK:"Talabat",tbN:"Order delivery",tbD:"From Pascca Heliopolis, Heliopolis Square",
+ findK:"Find us",igD:"Our dishes, the room, the days",fbD:"News, offers and opening hours",ttD:"Short videos from our kitchen",
  site:"pasccarestaurant.com",addr:"Pascca Heliopolis, 40 Abd El-Aziz Fahmy, El-Nozha",
  wT:"Be our guest",net:"Network",pass:"Password",copy:"Copy",copied:"Copied",close:"Close",join:"Copy password and join",
  sCopied:"Password copied. Three small steps and you're online.",sFail:"Hold your finger on the password to copy it.",
@@ -411,12 +411,12 @@ en:{h1:"Pascca, the art of flavor. Italian restaurant in Heliopolis.",tag:"The a
  stA:["Open Wi-Fi from your quick settings.","Choose Pascca Guest.","Paste the password and tap Connect."],
  stD:["Scan the code below with your phone camera.","Tap the Wi-Fi prompt that appears.","You're connected to Pascca Guest."],
  qrK:"A code for another phone",qrA:"Wi-Fi QR code for Pascca Guest",qrP:"Point a phone camera at this code to join Pascca Guest at once.",lang:"عربي"},
-ar:{h1:"باسكا، فن النكهة. مطعم إيطالي في مصر الجديدة.",tag:"فنّ النكهة",lede:"أهلاً بيك على ترابيزتنا. كل اللي محتاجه على بُعد لمسة.",
+ar:{h1:"باسكا، The art of flavor. مطعم إيطالي في مصر الجديدة.",tag:"The art of flavor",lede:"أهلاً بيك. كل اللي محتاجه على بُعد لمسة.",
  gm:"صباح الخير",ga:"نهارك سعيد",ge:"مساء الخير",gn:"مساء النور",table:"ترابيزة",nav:"باسكا",
- menu:"المنيو",menuD:"كل أطباقنا، صفحة بصفحة",book:"احجز ترابيزة",bookD:"لزيارتك الجاية، في دقيقة",wifi:"الواي فاي",wifiD:"اتصل بشبكة Pascca Guest",rev:"قيّمنا على جوجل",revD:"احكي للناس عن زيارتك",
- rateK:"زيارتك",rateT:"كانت إزاي؟",rateP:"اختار ورقة، وبعدها اكتب كلمتين على جوجل. بيفرقوا مع مطبخنا أكتر مما تتخيل.",rateGo:"اكتب رأيك على جوجل",rateF:"جوجل هيطلب منك النجوم مرة كمان في صفحته.",
+ menu:"المنيو",menuD:"كل أطباقنا، صفحة بصفحة",book:"احجز معانا",bookD:"لزيارتك الجاية، في دقيقة",wifi:"الواي فاي",wifiD:"اتصل بشبكة Pascca Guest",rev:"قيّمنا على جوجل",revD:"احكي للناس عن زيارتك",
+ rateK:"زيارتك",rateT:"كانت إزاي؟",rateP:"اختار عدد النجوم، وبعدها اكتب كلمتين على جوجل. بيفرقوا مع مطبخنا أكتر مما تتخيل.",rateGo:"اكتب رأيك على جوجل",rateF:"جوجل هيطلب منك النجوم مرة كمان في صفحته.",
  r:["","آسفين جداً. قولنا إيه اللي حصل.","نقدر نعمل أحسن، وهنعمل.","شكراً إنك جيت.","مبسوطين إنها عجبتك.","Grazie mille!"],leafA:"{n} من 5",
- findK:"تابعنا",igD:"أطباقنا، المكان، وأيامنا",fbD:"الأخبار والعروض ومواعيد الفتح",tbK:"طلبات",tbN:"اطلب دليفري",tbD:"من باسكا مصر الجديدة، ميدان هليوبوليس",
+ findK:"تابعنا",igD:"أطباقنا، المكان، وأيامنا",fbD:"الأخبار والعروض ومواعيد الفتح",ttD:"فيديوهات قصيرة من مطبخنا",
  site:"pasccarestaurant.com",addr:"باسكا مصر الجديدة، ٤٠ عبد العزيز فهمي، النزهة",
  wT:"أهلاً بيك",net:"اسم الشبكة",pass:"الباسورد",copy:"نسخ",copied:"اتنسخ",close:"إغلاق",join:"انسخ الباسورد واتصل",
  sCopied:"الباسورد اتنسخ. تلات خطوات صغيرة وتكون متصل.",sFail:"دوس مطولاً على الباسورد عشان تنسخه.",
@@ -455,7 +455,7 @@ function links(){
   $('#aRev').href=C.googleReview;$('#rateGo').href=C.googleReview;
   $('#sIg').href=$('#fIg').href=C.instagram;
   $('#sFb').href=$('#fFb').href=C.facebook;
-  $('#sTb').href=$('#fTb').href=C.talabat;
+  $('#sTt').href=$('#fTt').href=C.tiktok;
   $('#wN').textContent=C.wifi.ssid;$('#wP').textContent=C.wifi.pass;
 }
 
@@ -490,7 +490,7 @@ function applyLang(){
   lb.setAttribute('aria-label',lang==='ar'?'Switch to English':'التحويل إلى العربية');
   $$('.lv').forEach(function(b,i){b.setAttribute('aria-label',L.leafA.replace('{n}',i+1))});
   $('#rateMsg').textContent=rating?L.r[rating]:'';
-  document.title=lang==='ar'?'باسكا · فنّ النكهة':'Pascca · The art of flavor';
+  document.title=lang==='ar'?'باسكا · The art of flavor':'Pascca · The art of flavor';
   links();
   if(!$('#wSteps').hidden)showSteps();
 }
@@ -515,11 +515,11 @@ function drift(){
 }
 sprigs.forEach(function(s){s.el.style.transform='rotate('+s.r+'deg)'});
 
-/* ---------- rating leaves ---------- */
+/* ---------- rating stars ---------- */
 var rating=0,box=$('#leaves');
 for(var n=1;n<=5;n++){
   var b=document.createElement('button');b.type='button';b.className='lv';b.setAttribute('role','radio');b.setAttribute('aria-checked','false');b.dataset.n=n;
-  b.innerHTML='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.2 16.8C2.4 9 7.6 3.4 17 3c.4 9.4-5.2 14.8-13.8 13.8Z"/><path d="M3.2 16.8 12 8"/></svg>';
+  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg>';
   box.appendChild(b);
 }
 function setRating(v,focus){
@@ -527,7 +527,7 @@ function setRating(v,focus){
   $$('.lv').forEach(function(b,i){var on=i<v;b.classList.toggle('on',on);b.setAttribute('aria-checked',i===v-1?'true':'false');b.tabIndex=(i===v-1||(!v&&i===0))?0:-1});
   $('#rateMsg').textContent=L.r[v];
   if(G){
-    G.fromTo($$('.lv.on svg'),{scale:.55,rotation:-35},{scale:1,rotation:0,duration:.9,ease:'back.out(2.2)',stagger:.06,transformOrigin:'50% 50%'});
+    G.fromTo($$('.lv.on svg'),{scale:.55,rotation:-72},{scale:1,rotation:0,duration:.8,ease:'back.out(2.2)',stagger:.06,transformOrigin:'50% 50%'});
     G.fromTo('#rateMsg',{opacity:0,y:8},{opacity:1,y:0,duration:.7,ease:SOFT});
   }
   if(focus)$$('.lv')[v-1].focus();
