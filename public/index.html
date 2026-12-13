@@ -612,6 +612,26 @@ body{font-size:16px;line-height:23px}
 
 .bnav{position:relative}
 
+/* booking: the clock */
+.clk{display:grid;justify-items:center;gap:14px;max-width:320px;padding:18px 18px 14px;border:1px solid var(--line);border-radius:var(--r)}
+.clk__top{display:flex;align-items:center;gap:2px;font:400 46px/1 var(--display);font-variant-numeric:tabular-nums}
+.clk__col{color:var(--slate);padding-bottom:6px}
+.clk__r{min-width:72px;padding:6px 8px;border:0;border-radius:var(--r);background:none;font:inherit;color:var(--slate);cursor:pointer;transition:background .5s var(--soft),color .5s var(--soft)}
+.clk__r:hover{color:var(--ink)}
+.clk__r.on{background:rgba(26,37,38,.08);color:var(--ink)}
+.clk__r:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.clk__ap{margin-left:10px;font:400 13px/1 var(--ui);letter-spacing:.16em;color:var(--slate)}
+.clk__face{position:relative;width:min(264px,72vw);aspect-ratio:1;border-radius:50%;background:rgba(26,37,38,.07);touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+.clk__c{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--ink)}
+.clk__hand{position:absolute;left:50%;top:50%;width:2px;height:38%;margin-left:-1px;background:var(--ink);transform-origin:50% 0;transform:rotate(180deg);transition:transform .6s var(--soft),opacity .4s var(--soft);pointer-events:none}
+.clk__hand i{position:absolute;left:50%;bottom:-20px;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:var(--ink)}
+.clk__hand.off{opacity:0}
+.clk__n{position:absolute;z-index:1;display:grid;place-items:center;width:40px;height:40px;margin:-20px 0 0 -20px;padding:0;border:0;border-radius:50%;background:none;font:400 16px/1 var(--ui);font-variant-numeric:tabular-nums;color:var(--ink);cursor:pointer;transition:color .4s var(--soft),opacity .4s var(--soft)}
+.clk__n[aria-pressed="true"]{color:var(--paper)}
+.clk__n:disabled{opacity:.3;cursor:default}
+.clk__n:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.clk__tip{color:var(--slate);text-align:center}
+.clk.none .clk__face{opacity:.5}
 /* booking: more than 8 guests, the calendar, the +20 phone field */
 .more{display:block}
 .more input{box-sizing:border-box;width:80px;min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius:var(--r);background:transparent;font:400 16px/1 var(--ui);font-variant-numeric:tabular-nums;text-align:center;color:var(--ink);transition:background .6s var(--soft),color .6s var(--soft),border-color .6s var(--soft)}
@@ -740,11 +760,19 @@ body{font-size:16px;line-height:23px}
         <fieldset class="f"><legend class="label">Date</legend><div class="cal" id="days"></div></fieldset>
         <fieldset class="f"><legend class="label">Service</legend>
           <div class="chips" id="svc">
-            <label class="chip"><input type="radio" name="svc" id="s-p" value="Lunch"><span>Lunch</span></label>
-            <label class="chip"><input type="radio" name="svc" id="s-c" value="Dinner" checked><span>Dinner</span></label>
+            <label class="chip"><input type="radio" name="svc" id="s-b" value="Breakfast"><span>Breakfast</span></label>
+            <label class="chip"><input type="radio" name="svc" id="s-l" value="Lunch &amp; Dinner" checked><span>Lunch &amp; Dinner</span></label>
           </div>
+          <p class="note" id="svcHrs"></p>
         </fieldset>
-        <fieldset class="f"><legend class="label">Time</legend><div class="chips" id="slots"></div></fieldset>
+        <fieldset class="f"><legend class="label">Time</legend>
+          <div class="clk" id="clk">
+            <div class="clk__top" dir="ltr"><button type="button" class="clk__r on" id="clkH" aria-label="Choose the hour">8</button><span class="clk__col" aria-hidden="true">:</span><button type="button" class="clk__r" id="clkM" aria-label="Choose the minutes">30</button><span class="clk__ap" id="clkAp">PM</span></div>
+            <div class="clk__face" id="clkFace" role="group" aria-label="Clock"><span class="clk__hand" id="clkHand" aria-hidden="true"><i></i></span><span class="clk__c" aria-hidden="true"></span><div id="clkNums"></div></div>
+            <p class="clk__tip label" id="clkTip" aria-live="polite">Pick the hour</p>
+          </div>
+          <p class="err" id="e-clkH"></p>
+        </fieldset>
         <label class="tick" for="veg"><input type="checkbox" id="veg"><span class="tick__b" aria-hidden="true"><svg class="leaf"><use href="#leaf"/></svg></span><span>We would like the vegan menu</span></label>
         <div class="two">
           <div class="f"><label class="label" for="name">Name</label><input class="in" id="name" autocomplete="name" placeholder="Your name"><p class="err" id="e-name"></p></div>
@@ -1054,7 +1082,7 @@ function arm(){
     if(!below(r))return;G.set(r,{opacity:0,y:22});
     once(r,'top 90%',function(){G.to(r,{opacity:1,y:0,duration:1.4,ease:SOFT})});
   });
-  $$('.tent__c, .form .chips, .form .cal, .form .in, .form .tick').forEach(function(r){
+  $$('.tent__c, .form .chips, .form .cal, .form .clk, .form .in, .form .tick').forEach(function(r){
     if(!below(r))return;G.set(r,{opacity:0,y:18});
     once(r,'top 94%',function(){G.to(r,{opacity:1,y:0,duration:1.2,ease:SOFT})});
   });
@@ -1540,8 +1568,9 @@ var BOOKING_URL='/api/booking',DRAFT='pascca-booking-draft';
 /* inside the claude.ai preview the page may not reach outside servers: show the booking as a preview there */
 if(/claude|anthropic/i.test(location.hostname))BOOKING_URL='';
 var fmtW=new Intl.DateTimeFormat('en-GB',{weekday:'short'}),fmtL=new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long'}),fmtM=new Intl.DateTimeFormat('en-GB',{month:'short'}),fmtS=new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short'});
-var SLOTS={Lunch:['12:30','13:00','13:30','14:00','14:30'],Dinner:['19:00','19:30','20:00','20:30','21:00','21:30','22:00']};
-var st={n:2,day:null,svc:'Dinner',time:'20:30',veg:false,name:'',phone:'',memo:''},now=new Date();
+/* booking hours: first and last time a guest can pick for each service, every 15 minutes */
+var SVC={'Breakfast':['09:00','11:45'],'Lunch & Dinner':['12:00','23:00']},STEP=15;
+var st={n:2,day:null,svc:'Lunch & Dinner',time:'20:30',veg:false,name:'',phone:'',memo:''},now=new Date();
 var dirty=false,confirmed=false,sending=false,lastRef='',pendRef='',bbar=$('#bbar'),bookVisible=false,barShown=false;
 /* the calendar: any day from today, up to a year ahead */
 var DAY0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),DAYMAX=new Date(now.getFullYear(),now.getMonth(),now.getDate()+365);
@@ -1561,6 +1590,7 @@ try{
   if(dr0&&Date.now()-dr0.at<3*864e5){
     ['n','svc','time','veg','name','phone','memo'].forEach(function(k){if(dr0[k]!=null)st[k]=dr0[k]});
     if(dr0.day&&okDay(dr0.day))st.day=dr0.day;
+    if(!SVC[st.svc])st.svc='Lunch & Dinner';
     dirty=true;
   }
 }catch(e){}
@@ -1597,14 +1627,73 @@ host.addEventListener('keydown',function(e){
   calView=new Date(d.getFullYear(),d.getMonth(),1);renderCal(key(d));
 });
 renderCal();
-function full(k,t){var s=k+t,x=0;for(var i=0;i<s.length;i++)x=(x*31+s.charCodeAt(i))%97;return x%5===0}
-function renderSlots(anim){
-  var list=SLOTS[st.svc],free=list.filter(function(t){return !full(st.day,t)});
-  if(list.indexOf(st.time)<0||full(st.day,st.time)){st.time=free[Math.floor(free.length/2)]||list[0]}
-  var box=$('#slots');
-  box.innerHTML=list.map(function(t,i){var f=full(st.day,t);return '<label class="chip"><input type="radio" name="time" id="t'+i+'" value="'+t+'"'+(t===st.time?' checked':'')+(f?' disabled aria-label="'+t+', fully booked"':'')+'><span>'+t+'</span></label>'}).join('');
-  if(G&&anim)G.from($$('.chip',box),{opacity:0,y:8,duration:.7,stagger:.05,ease:SOFT});
+/* the clock: pick the hour, then the minutes; tap or drag */
+function mins(t){var p=String(t).split(':');return +p[0]*60+ +p[1]}
+function hhmm(m){return ('0'+Math.floor(m/60)).slice(-2)+':'+('0'+m%60).slice(-2)}
+function t12(t){if(!t)return '';var m=mins(t),h=Math.floor(m/60);return ((h%12)||12)+':'+('0'+m%60).slice(-2)+' '+(h<12?'AM':'PM')}
+function earliest(){var a=mins(SVC[st.svc][0]);if(st.day===key(DAY0)){var n=new Date(),m=n.getHours()*60+n.getMinutes()+30;a=Math.max(a,Math.ceil(m/STEP)*STEP)}return a}
+function okTime(m){return m%STEP===0&&m>=earliest()&&m<=mins(SVC[st.svc][1])}
+function hoursOf(){var r=SVC[st.svc],a=Math.floor(mins(r[0])/60),b=Math.floor(mins(r[1])/60),l=[];for(var h=a;h<=b;h++)l.push(h);return l}
+function hourOk(h){for(var m=0;m<60;m+=STEP)if(okTime(h*60+m))return true;return false}
+var clkMode='h',handDeg=180,clk=$('#clk'),face=$('#clkFace'),nums=$('#clkNums'),hand=$('#clkHand');
+function ensureTime(){
+  if(st.time&&okTime(mins(st.time)))return;
+  var want=mins(st.svc==='Breakfast'?'10:00':'20:30'),best=-1;
+  for(var m=earliest();m<=mins(SVC[st.svc][1]);m+=STEP)if(okTime(m)&&(best<0||Math.abs(m-want)<Math.abs(best-want)))best=m;
+  st.time=best<0?'':hhmm(best);
 }
+function pos(deg){var r=38,a=deg*Math.PI/180;return 'left:'+(50+r*Math.sin(a)).toFixed(2)+'%;top:'+(50-r*Math.cos(a)).toFixed(2)+'%'}
+function aim(deg){var d=((deg+180-handDeg)%360+540)%360-180;handDeg+=d;hand.style.transform='rotate('+handDeg+'deg)'}
+function renderClock(anim){
+  var r=SVC[st.svc],none=!st.time;
+  $('#svcHrs').textContent='Bookings from '+t12(r[0])+' to '+t12(r[1])+'.';
+  clk.classList.toggle('none',none);hand.classList.toggle('off',none);
+  var h=none?-1:Math.floor(mins(st.time)/60),mm=none?-1:mins(st.time)%60,html='';
+  $('#clkH').textContent=none?'--':((h%12)||12);$('#clkM').textContent=none?'--':('0'+mm).slice(-2);$('#clkAp').textContent=none?'':(h<12?'AM':'PM');
+  $('#clkH').classList.toggle('on',clkMode==='h');$('#clkM').classList.toggle('on',clkMode==='m');
+  if(clkMode==='h'){
+    hoursOf().forEach(function(x){var lab=(x%12)||12;html+='<button type="button" class="clk__n" data-h="'+x+'" style="'+pos((x%12)*30)+'" aria-label="'+t12(hhmm(x*60))+'" aria-pressed="'+(x===h)+'"'+(hourOk(x)?'':' disabled')+'>'+lab+'</button>'});
+    face.setAttribute('aria-label','Hours');if(!none)aim((h%12)*30);
+  }else{
+    for(var m=0;m<60;m+=STEP){var t=hhmm(h*60+m);html+='<button type="button" class="clk__n" data-m="'+m+'" style="'+pos(m*6)+'" aria-label="'+t12(t)+'" aria-pressed="'+(m===mm)+'"'+(okTime(h*60+m)?'':' disabled')+'>'+('0'+m).slice(-2)+'</button>'}
+    face.setAttribute('aria-label','Minutes');if(!none)aim(mm*6);
+  }
+  nums.innerHTML=html;
+  $('#clkTip').textContent=none?(st.day===key(DAY0)?'No times left today. Pick another day.':'No times for this service.'):(clkMode==='h'?'Pick the hour':'Pick the minutes');
+  if(G&&anim)G.from($$('.clk__n',nums),{opacity:0,scale:.6,duration:.6,stagger:.025,ease:SOFT,clearProps:'opacity,transform'});
+}
+function setHour(x){
+  if(!hourOk(x))return false;
+  var keep=st.time?mins(st.time)%60:0,t=x*60+keep;
+  if(!okTime(t)){for(var m=0;m<60;m+=STEP)if(okTime(x*60+m)){t=x*60+m;break}}
+  st.time=hhmm(t);return true;
+}
+function setMin(m){var t=Math.floor(mins(st.time)/60)*60+m;if(!okTime(t))return false;st.time=hhmm(t);return true}
+function timeChanged(){touched();clr('clkH');card()}
+function clkTo(m,anim){clkMode=m;renderClock(anim)}
+$('#clkH').addEventListener('click',function(){clkTo('h',true)});
+$('#clkM').addEventListener('click',function(){if(st.time)clkTo('m',true)});
+/* keyboard and screen readers: the numbers are buttons */
+nums.addEventListener('click',function(e){
+  var b=e.target.closest('.clk__n');if(!b||b.disabled||e.detail>0)return;
+  if(b.dataset.h!=null){if(setHour(+b.dataset.h)){timeChanged();clkTo('m',true);var f=$('.clk__n[aria-pressed="true"]',nums);if(f)f.focus()}}
+  else if(setMin(+b.dataset.m)){timeChanged();renderClock();var g=$('.clk__n[data-m="'+b.dataset.m+'"]',nums);if(g)g.focus()}
+});
+/* a finger or the mouse: point anywhere on the face, drag round, let go */
+var dragging=false;
+function pick(e){
+  var r=face.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;
+  if(!st.time&&clkMode==='m')return;
+  var deg=(Math.atan2(x,-y)*180/Math.PI+360)%360,changed=false;
+  if(clkMode==='h'){var i=Math.round(deg/30)%12,x2=hoursOf().filter(function(v){return v%12===i})[0];if(x2!=null&&(!st.time||Math.floor(mins(st.time)/60)!==x2))changed=setHour(x2)}
+  else{var m=(Math.round(deg/(STEP*6))*STEP)%60;if(mins(st.time)%60!==m)changed=setMin(m)}
+  if(changed){timeChanged();renderClock()}
+}
+face.addEventListener('pointerdown',function(e){if(clk.classList.contains('none'))return;dragging=true;try{face.setPointerCapture(e.pointerId)}catch(x){}pick(e)});
+face.addEventListener('pointermove',function(e){if(dragging)pick(e)});
+function up(){if(!dragging)return;dragging=false;if(clkMode==='h'&&st.time)setTimeout(function(){clkTo('m',true)},180)}
+face.addEventListener('pointerup',up);face.addEventListener('pointercancel',up);
+function renderSlots(anim){ensureTime();if(!st.time)clkMode='h';renderClock(anim)}
 /* put a restored draft back into the form */
 var more=$('#nMore');
 (function(){
@@ -1618,7 +1707,7 @@ function swap(sel,t){
   G.killTweensOf(el);
   G.to(el,{opacity:0,y:-6,duration:.28,ease:'power1.in',onComplete:function(){el.textContent=t;G.fromTo(el,{y:7},{opacity:1,y:0,duration:.65,ease:SOFT})}});
 }
-function summary(){return guests(st.n)+', '+fmtS.format(dateOf(st.day))+', '+st.time}
+function summary(){return guests(st.n)+', '+fmtS.format(dateOf(st.day))+(st.time?', '+t12(st.time):'')}
 function iso(k){var d=dateOf(k);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 function newRef(){var A='ABCDEFGHJKMNPQRSTUVWXYZ23456789',r='';for(var i=0;i<5;i++)r+=A[Math.floor(Math.random()*A.length)];return r}
 function payload(ref){return {ref:ref,replaces:lastRef||'',name:st.name,phone:'+20'+egMobile(st.phone),guests:st.n,date:iso(st.day),dayLabel:fmtL.format(dateOf(st.day)),service:st.svc,time:st.time,vegan:!!st.veg,note:st.memo,website:$('#hpw').value}}
@@ -1634,11 +1723,11 @@ function sendBooking(data){
   return once().catch(function(){return new Promise(function(r){setTimeout(r,1500)}).then(once)});
 }
 var cf=$('#confirm'),cwrap=$('#cwrap');
-function isValid(){return !!st.name&&st.n>=1&&!!egMobile(st.phone)}
+function isValid(){return !!st.name&&st.n>=1&&!!st.time&&okTime(mins(st.time))&&!!egMobile(st.phone)}
 function card(){
   swap('n',guests(st.n));
   swap('d',fmtL.format(dateOf(st.day)));
-  swap('t',st.svc+' at '+st.time);
+  swap('t',st.time?st.svc+' at '+t12(st.time):st.svc+', pick a time');
   swap('name',st.name||'Your name');
   var cv=$('#cv');
   if(st.veg&&cv.hidden){cv.hidden=false;if(G)G.from(cv,{opacity:0,y:8,duration:.8,ease:SOFT})}
@@ -1657,8 +1746,7 @@ more.addEventListener('input',function(){
   else{more.classList.remove('on');var r=$('#people input[type=radio]:checked');st.n=r?+r.value:0}
   clr('nMore');touched();card();
 });
-$('#svc').addEventListener('change',function(e){st.svc=e.target.value;touched();renderSlots(true);card()});
-$('#slots').addEventListener('change',function(e){st.time=e.target.value;touched();card()});
+$('#svc').addEventListener('change',function(e){st.svc=e.target.value;st.time='';clkMode='h';touched();clr('clkH');renderSlots(true);card()});
 $('#veg').addEventListener('change',function(e){st.veg=e.target.checked;touched();card()});
 $('#name').addEventListener('input',function(e){st.name=e.target.value.trim();touched();card();if(st.name)clr('name')});
 $('#phone').addEventListener('input',function(e){st.phone=e.target.value.trim();touched();card();clr('phone')});
@@ -1670,6 +1758,7 @@ function nudgeConfirm(){if(G)G.fromTo(cwrap,{scale:1},{scale:1.05,duration:.3,yo
 function checkBooking(){
   var ok=true,first=null;
   if(!(st.n>=1)){bad('nMore','Choose how many guests are coming, or type the number.');ok=false;first='nMore'}
+  if(!st.time||!okTime(mins(st.time))){bad('clkH','Pick a time on the clock.');ok=false;first=first||'clkH'}
   if(!st.name){bad('name','Add your name so we know who to welcome.');ok=false;first=first||'name'}
   if(!egMobile(st.phone)){bad('phone',st.phone?'Enter an Egyptian mobile number, like 10 1234 5678 or 010 1234 5678.':'Add your mobile number so we can confirm.');ok=false;first=first||'phone'}
   if(!ok){
@@ -1708,7 +1797,7 @@ function booked(ref,preview){
   cfLabel('Booked');
   $('#cHint').textContent='See you soon';
   $('#thanksSum').textContent=summary()+', under '+st.name;
-  $('#thanksTxt').textContent='Your booking is confirmed. We\'ll be ready for you on '+fmtL.format(dateOf(st.day))+' at '+st.time+'. If anything changes, we\'ll call you on '+phoneShow(egMobile(st.phone))+'.';
+  $('#thanksTxt').textContent='Your booking is confirmed. We\'ll be ready for you on '+fmtL.format(dateOf(st.day))+' at '+t12(st.time)+'. If anything changes, we\'ll call you on '+phoneShow(egMobile(st.phone))+'.';
   $('#bkRef').textContent='Booking '+ref;
   var showThanks=function(){form.hidden=true;thanks.hidden=false;if(ST)ST.refresh()};
   if(!G){showThanks();seal.style.opacity=1;return}
