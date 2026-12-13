@@ -264,7 +264,7 @@ function check(b) {
   const phone = egMobile(str(b.phone, MAX.phone));
   const note = str(b.note, MAX.note);
   const guests = Number(b.guests);
-  const service = b.service === 'Lunch' ? 'Lunch' : b.service === 'Dinner' ? 'Dinner' : '';
+  const service = b.service === 'Breakfast' ? 'Breakfast' : b.service === 'Lunch & Dinner' ? 'Lunch & Dinner' : '';
   const time = str(b.time, 5);
   const date = str(b.date, 10);
 
