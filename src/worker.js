@@ -1,10 +1,10 @@
 /**
- * Pascca Heliopolis website + table bookings to Telegram (one Cloudflare Worker)
+ * Pascca Heliopolis website + bookings to Telegram (one Cloudflare Worker)
  *
  * - The website (public/) is served as static files by Cloudflare.
  * - t.pasccarestaurant.com (the QR code on each table) opens public/t/ instead of the website.
  * - Requests that are not a file reach this code:
- *     POST /api/booking  a guest's table booking -> the restaurant's Telegram chat
+ *     POST /api/booking  a guest's booking -> the restaurant's Telegram chat
  *     GET  /api/check    are the settings right and does the bot answer?
  *     GET  /api/setup    lists who pressed Start in the bot (only while CHAT_ID is empty)
  *
@@ -94,7 +94,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 // the guest's own name and phone number, exactly as they typed them on the site
 function format(v) {
   const lines = [
-    `<b>New table booking #${esc(v.ref)}</b>`,
+    `<b>New booking #${esc(v.ref)}</b>`,
     v.replaces ? `<i>Replaces booking #${esc(v.replaces)}</i>` : '',
     '',
     `Name: <b>${esc(v.name)}</b>`,
@@ -244,12 +244,24 @@ function pretty(body, status = 200) {
   });
 }
 
+// an Egyptian mobile (10, 11, 12 or 15, then 8 digits), returned as +20XXXXXXXXXX, or '' when it isn't one
+function egMobile(x) {
+  let d = String(x || '')
+    .replace(/[\u0660-\u0669]/g, (c) => c.charCodeAt(0) - 1632)
+    .replace(/[\u06F0-\u06F9]/g, (c) => c.charCodeAt(0) - 1776)
+    .replace(/\D/g, '');
+  if (d.startsWith('0020')) d = d.slice(4);
+  else if (d.startsWith('20') && d.length === 12) d = d.slice(2);
+  if (d.startsWith('0')) d = d.slice(1);
+  return /^1[0125]\d{8}$/.test(d) ? '+20' + d : '';
+}
+
 function check(b) {
   const str = (x, n) => (typeof x === 'string' ? x.replace(/[\u0000-\u001f]+/g, ' ').trim().slice(0, n) : '');
   const ref = str(b.ref, 8).toUpperCase();
   const replaces = str(b.replaces, 8).toUpperCase();
   const name = str(b.name, MAX.name);
-  const phone = str(b.phone, MAX.phone);
+  const phone = egMobile(str(b.phone, MAX.phone));
   const note = str(b.note, MAX.note);
   const guests = Number(b.guests);
   const service = b.service === 'Lunch' ? 'Lunch' : b.service === 'Dinner' ? 'Dinner' : '';
@@ -259,16 +271,16 @@ function check(b) {
   if (!/^[A-Z0-9]{4,8}$/.test(ref)) return { error: 'ref' };
   if (replaces && !/^[A-Z0-9]{4,8}$/.test(replaces)) return { error: 'replaces' };
   if (!name) return { error: 'name' };
-  if (phone.replace(/\D/g, '').length < 8) return { error: 'phone' };
-  if (!Number.isInteger(guests) || guests < 1 || guests > 8) return { error: 'guests' };
+  if (!phone) return { error: 'phone' };
+  if (!Number.isInteger(guests) || guests < 1 || guests > 999) return { error: 'guests' };
   if (!service) return { error: 'service' };
   if (!/^\d{2}:\d{2}$/.test(time)) return { error: 'time' };
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return { error: 'date' };
 
-  // the site offers the next 14 days; allow a day either side for time zones
+  // the site's calendar offers today up to a year ahead; allow a day either side for time zones
   const day = new Date(date + 'T12:00:00Z');
   const diff = (day - Date.now()) / 864e5;
-  if (isNaN(diff) || diff < -2 || diff > 16) return { error: 'date' };
+  if (isNaN(diff) || diff < -2 || diff > 368) return { error: 'date' };
 
   const dayLabel = new Intl.DateTimeFormat('en-GB', {
     weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC',
