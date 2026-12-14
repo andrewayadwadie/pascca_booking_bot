@@ -101,7 +101,7 @@ function format(v) {
     `Phone: ${esc(v.phone)}`,
     `Guests: ${v.guests}`,
     `Day: ${esc(v.dayLabel)}`,
-    `Time: ${esc(v.service)}, ${esc(v.time)}`,
+    `Time: ${esc(v.service)}, ${esc(v.time)}${v.late ? ' (after midnight, the night of that day)' : ''}`,
     `Vegan menu: ${v.vegan ? 'Yes' : 'No'}`,
     v.note ? `Note: ${esc(v.note)}` : '',
   ];
@@ -286,5 +286,5 @@ function check(b) {
     weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC',
   }).format(day);
 
-  return { ref, replaces, name, phone, note, guests, service, time, dayLabel, vegan: b.vegan === true };
+  return { ref, replaces, name, phone, note, guests, service, time, late: b.late === true, dayLabel, vegan: b.vegan === true };
 }
